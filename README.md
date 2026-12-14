@@ -21,9 +21,11 @@ Both columns are the same eight prompts, same server build (NInfer 2026-12-14.1+
 RTX 3090, int8 KV, `--experts-per-token 16 --expert-token-alpha`. The reference column ran at
 256K and concurrency 2 with DFlash2; the merge column is the largest configuration that fits.
 
-**The 24 GB floor is not met by this artifact.** 256K at concurrency 2 aborts in `cudaMalloc`,
-and 256K at concurrency 1 aborts in a BF16 kernel. The recipe's uniform Q4/Q5 experts cost 4.5 GiB
-more than IQ3_S's mixed per-tensor quantization, and that is what the KV pool loses.
+**The 24 GB floor is not met by this artifact.** Concurrency 2 fails at every context tested —
+262,144, 196,608, 131,072, 98,304 and 65,536 all abort in `initializing runtime` — and 256K at
+concurrency 1 aborts in a BF16 kernel. Concurrency 1 at 131,072 is the ceiling. The recipe's
+uniform Q4/Q5 experts cost 4.5 GiB more than IQ3_S's mixed per-tensor quantization, leaving 2.5 GiB
+of 24 GiB for KV and workspace.
 
 ## Why the merge is correct
 
