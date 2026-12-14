@@ -48,6 +48,11 @@ Two bugs this caught before it wrote anything:
 2. The target keys were stored without the `.weight` suffix, so all 40 missed the base index and
    the run reported `patched 0 tensors total` after writing 106 GB.
 
+## Artifact
+
+`qwen4-35b-a3b-hermes-merged.ninfer` — 40.92 GiB, 43,940,639,488 bytes,
+SHA-256 `744766bf76ea087c31d5f613d3a501a019c9984fdb2d513210af551f5a218734`.
+
 ## Files
 
 | File | Purpose |
